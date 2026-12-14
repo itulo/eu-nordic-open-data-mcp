@@ -8,7 +8,7 @@
       "-y",
       "@apify/actors-mcp-server",
       "--actors",
-      "itulo/ted-tender-feed,itulo/prh-company-events,itulo/eu-sanctions-screen,itulo/fingrid-grid-signals,itulo/fmi-fingrid-nowcast,itulo/fmi-weather-warnings-alerts,itulo/eu-vies-vat-validator,itulo/ecb-fx-rates-macro,itulo/digitraffic-port-calls-marine"
+      "itulo/ted-tender-feed,itulo/prh-company-events,itulo/eu-sanctions-screen,itulo/fingrid-grid-signals,itulo/fmi-fingrid-nowcast,itulo/fmi-weather-warnings-alerts,itulo/eu-vies-vat-validator,itulo/ecb-fx-rates-macro,itulo/digitraffic-port-calls-marine,itulo/uk-procurement-tender-feed"
     ]
   },
   "servers": [
@@ -179,6 +179,18 @@
         "eu_safety_gate_match",
         "eu_safety_gate_reports",
         "eu_safety_gate_licence_info"
+      ],
+      "requiresApiKey": false
+    },
+    {
+      "id": "uk-procurement-tender-feed",
+      "apifyActor": "itulo/uk-procurement-tender-feed",
+      "apifyStoreUrl": "https://apify.com/itulo/uk-procurement-tender-feed",
+      "stdioEntry": "tools/uk-procurement-tender-feed/src/mcp-server.js",
+      "tools": [
+        "uk_procurement_search_notices",
+        "uk_procurement_new_notices_alert",
+        "uk_procurement_licence_info"
       ],
       "requiresApiKey": false
     }

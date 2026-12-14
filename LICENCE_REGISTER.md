@@ -23,6 +23,8 @@ Saved copies of the official evidence are in `_evidence/`:
 | TED | ✅ allowed | Commission reuse policy (Dec. 2011/833/EU); CC BY 4.0 for editorial content; CC0 metadata | no (search) | 700 req/min; 600 notice views per 6 min per IP; 3 concurrent bulk downloads |
 | ENTSO-E | ⚠️ partial | CC BY 4.0 **only** for the "List of Data Available for Free Re-use"; everything else falls under the Terms of Use and may need the Primary Owner's consent | yes (token) | 400/min [unverified, third-party] |
 | EU sanctions list (FSF) | ✅ allowed with conditions | Commission reuse notice (Dec. 2011/833/EU); one distribution is also tagged CC BY 4.0 on data.europa.eu | no | none published [unverified] |
+| UK Contracts Finder | ✅ allowed, **organisation-level only** | Open Government Licence v3.0 (Crown copyright) | no | not published; HTTP 403 = wait 5 min |
+| UK Find a Tender (FTS) | ✅ allowed, **organisation-level only** | Open Government Licence v3.0 (Crown copyright) | no | not published [unverified] |
 | **Nord Pool** | ⛔ **EXCLUDED** | proprietary, paid licence | n/a | n/a |
 
 ---
@@ -217,3 +219,16 @@ Verified live with curl/WebFetch on 1 Nov 2026. Machine-readable entries: `licen
 - **Personal-data filter:** drops `organisasjonsform = ENK` (sole proprietorships) including deleted ENKs; never calls `/roller`; addresses reduced to postcode/town/municipality number; `aktivitet` free text and e-mail/phone/mobile never output.
 - **SIRENE prospecting opt-out:** RNE `opposition_diffusion_commerciale` (Code de commerce R.123-320) is common, including for large companies (e.g. AIRBUS SAS). **Decided 1 Nov 2026 (owner):** input `excludeMarketingOptOut` defaults to true (dropped). If a user disables it, records flagged `marketingOptOut: true` may only be used for non-marketing purposes (KYB, compliance, credit checks), never prospecting; the user is the data controller. README and input help say so.
 - **SIRENE groupings:** nature juridique 2xxx (groupings without legal personality, e.g. indivisions between natural persons) are dropped as well as 1xxx.
+
+
+## UK Contracts Finder and UK Find a Tender Service (added 12 Dec 2026)
+Used by `uk-procurement-tender-feed`. Verified 12 Dec 2026 around 15:30 EET (Helsinki).
+- **Licence:** Open Government Licence v3.0, Crown copyright. Both live OCDS release packages carry `"license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"` (saved in `_evidence/opps-2026-12-12/cf_ocds.json` and `fts_ocds.json`). Find a Tender terms: "Most content on Find a Tender is subject to Crown copyright protection and is published under the Open Government Licence (OGL). Some content is exempt from the OGL" (https://www.find-tender.service.gov.uk/Home/TermsAndConditions). The OCP data registry lists both as OGL v3.0 with commercial reuse (https://data.open-contracting.org/en/publication/128).
+  - Licence: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+- **Attribution (every record):** `Contains public sector information licensed under the Open Government Licence v3.0 (Crown copyright). Source: Contracts Finder, UK Government (www.contractsfinder.service.gov.uk); changes: fields selected, normalised and deduplicated, personal contact details removed.` (same wording with `Find a Tender Service, UK Government (www.find-tender.service.gov.uk)`). Records found in both services carry both statements.
+- **API key:** none.
+  - Contracts Finder: `GET https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search?publishedFrom&publishedTo&stages&limit&cursor`
+  - Find a Tender: `GET https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom&updatedTo&stages&limit&cursor`
+- **Rate limits:** Contracts Finder answers HTTP 403 when its limit is exceeded and asks for a 5-minute pause (official API docs). Find a Tender publishes no number [unverified]. The actor throttles to one request per 1.2 s per source.
+- **Personal data (GDPR; OGL does not license personal data):** OCDS `parties[].contactPoint` holds named officers' names, emails and phones (seen in live data). The actor never outputs `parties`, addresses or contact points; emails and phone numbers in titles and descriptions become `[redacted]`; supplier names without a company/charity identifier and without an organisation marker are withheld (counted in `supplierNamesWithheld`) because they may be sole traders.
+- **Restrictions:** no departmental logos, crests or Royal Arms; no claim of official status. OGL-exempt third-party material is not used.

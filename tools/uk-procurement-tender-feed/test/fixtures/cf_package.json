@@ -1,0 +1,180 @@
+{
+ "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+ "releases": [
+  {
+   "ocid": "ocds-b5fd17-aaaa",
+   "id": "11111111-2222-3333-4444-555555555555-1",
+   "date": "2026-12-10T10:00:00Z",
+   "tag": [
+    "award"
+   ],
+   "tender": {
+    "title": "Erith Refurbishment",
+    "description": "Contact Jane Doe on jane.doe@citb.co.uk or 01733 123456 for details.",
+    "status": "complete",
+    "classification": {
+     "scheme": "CPV",
+     "id": "45214000"
+    },
+    "items": [
+     {
+      "id": "1",
+      "deliveryAddresses": [
+       {
+        "region": "South East"
+       }
+      ]
+     }
+    ],
+    "value": {
+     "amount": 1534489.03,
+     "currency": "GBP"
+    }
+   },
+   "parties": [
+    {
+     "id": "B1",
+     "name": "Construction Industry Training Board",
+     "contactPoint": {
+      "name": "Jane Doe",
+      "email": "jane.doe@citb.co.uk",
+      "telephone": "+443004567000"
+     },
+     "address": {
+      "streetAddress": "4 Cyrus Way"
+     },
+     "roles": [
+      "buyer"
+     ]
+    },
+    {
+     "id": "S1",
+     "name": "WILLMOTT DIXON CONSTRUCTION LIMITED",
+     "identifier": {
+      "scheme": "GB-COH"
+     },
+     "roles": [
+      "supplier"
+     ]
+    },
+    {
+     "id": "S2",
+     "name": "John Smith",
+     "roles": [
+      "supplier"
+     ],
+     "contactPoint": {
+      "email": "john@example.com"
+     }
+    }
+   ],
+   "buyer": {
+    "id": "B1",
+    "name": "Construction Industry Training Board"
+   },
+   "awards": [
+    {
+     "id": "a1",
+     "value": {
+      "amount": 1534489.03,
+      "currency": "GBP"
+     },
+     "suppliers": [
+      {
+       "id": "S1",
+       "name": "WILLMOTT DIXON CONSTRUCTION LIMITED"
+      },
+      {
+       "id": "S2",
+       "name": "John Smith"
+      }
+     ],
+     "documents": [
+      {
+       "url": "https://www.contractsfinder.service.gov.uk/Notice/11111111-2222-3333-4444-555555555555"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ocid": "ocds-b5fd17-bbbb",
+   "id": "66666666-2222-3333-4444-555555555555-1",
+   "date": "2026-12-10T09:00:00Z",
+   "tag": [
+    "tender"
+   ],
+   "tender": {
+    "title": "Cloud hosting services",
+    "description": "Hosting for council website. Call +44 20 7946 0958.",
+    "status": "active",
+    "classification": {
+     "scheme": "CPV",
+     "id": "72400000"
+    },
+    "tenderPeriod": {
+     "endDate": "2027-01-05T12:00:00Z"
+    },
+    "value": {
+     "amount": 50000,
+     "currency": "GBP"
+    }
+   },
+   "parties": [
+    {
+     "id": "B2",
+     "name": "Hertford Town Council",
+     "contactPoint": {
+      "name": "Nick Kirby",
+      "email": "nick.kirby@hertford.gov.uk"
+     },
+     "roles": [
+      "buyer"
+     ]
+    }
+   ],
+   "buyer": {
+    "id": "B2",
+    "name": "Hertford Town Council"
+   }
+  },
+  {
+   "ocid": "ocds-b5fd17-bbbb",
+   "id": "66666666-2222-3333-4444-555555555555-2",
+   "date": "2026-12-10T11:00:00Z",
+   "tag": [
+    "tenderAmendment"
+   ],
+   "tender": {
+    "title": "Cloud hosting services",
+    "description": "Amended: deadline extended.",
+    "status": "active",
+    "classification": {
+     "scheme": "CPV",
+     "id": "72400000"
+    },
+    "tenderPeriod": {
+     "endDate": "2027-01-12T12:00:00Z"
+    },
+    "value": {
+     "amount": 50000,
+     "currency": "GBP"
+    }
+   },
+   "parties": [
+    {
+     "id": "B2",
+     "name": "Hertford Town Council",
+     "roles": [
+      "buyer"
+     ]
+    }
+   ],
+   "buyer": {
+    "id": "B2",
+    "name": "Hertford Town Council"
+   }
+  }
+ ],
+ "links": {}
+}

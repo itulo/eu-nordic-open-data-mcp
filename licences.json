@@ -431,6 +431,63 @@
         "https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/index.html (OpenAPI license: NLOD 2.0)"
       ],
       "verifiedAt": "2026-11-01T11:00:00+02:00"
+    },
+    "uk_contracts_finder": {
+      "status": "ALLOWED (organisation-level fields only; contact points dropped)",
+      "publisher": "Crown Commercial Service / Cabinet Office, Contracts Finder (www.contractsfinder.service.gov.uk)",
+      "licence": "Open Government Licence v3.0 (Crown copyright)",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "termsUrl": "https://www.contractsfinder.service.gov.uk/apidocumentation/Notices/1/GET-Published-Notice-OCDS-Search",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (Crown copyright). Source: Contracts Finder, UK Government (www.contractsfinder.service.gov.uk); changes: fields selected, normalised and deduplicated, personal contact details removed.",
+      "attributionStatus": "exact (OGL v3.0 standard statement) + proposed source line",
+      "attributionRules": [
+        "OGL v3.0: acknowledge the source with the standard attribution statement and, where possible, a link to the licence.",
+        "Do not use departmental logos, crests or the Royal Arms (exempt from OGL); do not imply official status or endorsement.",
+        "OGL does not cover personal data: contact names, emails and phone numbers are dropped; free text is scrubbed of email addresses and phone numbers; supplier names that may identify an individual (sole trader) are withheld."
+      ],
+      "apiKeyRequired": false,
+      "apiKeyNotes": "Keyless OCDS endpoint GET /Published/Notices/OCDS/Search?publishedFrom&publishedTo&stages&limit(1-100)&cursor.",
+      "rateLimits": "Not numerically published; exceeding the rate limit returns HTTP 403 and no further requests should be made for 5 minutes (official API documentation). Actor throttles to <=1 request per 1.2 s per source and stops on 403.",
+      "restrictions": [
+        "Do not use departmental logos, crests or the Royal Arms (exempt from OGL); do not imply official status or endorsement.",
+        "OGL does not cover personal data: contact names, emails and phone numbers are dropped; free text is scrubbed of email addresses and phone numbers; supplier names that may identify an individual (sole trader) are withheld."
+      ],
+      "verifiedFrom": [
+        "Live API payload field license=http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ (_evidence/opps-2026-12-12/cf_ocds.json)",
+        "https://www.contractsfinder.service.gov.uk/apidocumentation/Notices/1/GET-Published-Notice-OCDS-Search",
+        "https://data.open-contracting.org/en/publication/128",
+        "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      ],
+      "verifiedAt": "2026-12-12T15:30:00+02:00"
+    },
+    "uk_find_a_tender": {
+      "status": "ALLOWED (organisation-level fields only; contact points dropped)",
+      "publisher": "Cabinet Office, Find a Tender Service (www.find-tender.service.gov.uk)",
+      "licence": "Open Government Licence v3.0 (Crown copyright)",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "termsUrl": "https://www.find-tender.service.gov.uk/Home/TermsAndConditions",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0 (Crown copyright). Source: Find a Tender Service, UK Government (www.find-tender.service.gov.uk); changes: fields selected, normalised and deduplicated, personal contact details removed.",
+      "attributionStatus": "exact (OGL v3.0 standard statement) + proposed source line",
+      "attributionRules": [
+        "OGL v3.0: acknowledge the source with the standard attribution statement and, where possible, a link to the licence.",
+        "Do not use departmental logos, crests or the Royal Arms (exempt from OGL); do not imply official status or endorsement.",
+        "OGL does not cover personal data: contact names, emails and phone numbers are dropped; free text is scrubbed of email addresses and phone numbers; supplier names that may identify an individual (sole trader) are withheld."
+      ],
+      "apiKeyRequired": false,
+      "apiKeyNotes": "Keyless OCDS endpoint GET /api/1.0/ocdsReleasePackages?updatedFrom&updatedTo (YYYY-MM-DDTHH:MM:SS)&stages&limit(1-100)&cursor.",
+      "rateLimits": "Not published on the API documentation page [unverified]; actor throttles to <=1 request per 1.2 s and honours 429/Retry-After.",
+      "restrictions": [
+        "Do not use departmental logos, crests or the Royal Arms (exempt from OGL); do not imply official status or endorsement.",
+        "OGL does not cover personal data: contact names, emails and phone numbers are dropped; free text is scrubbed of email addresses and phone numbers; supplier names that may identify an individual (sole trader) are withheld.",
+        "Terms: 'Most content on Find a Tender is subject to Crown copyright protection and is published under the Open Government Licence (OGL). Some content is exempt from the OGL'."
+      ],
+      "verifiedFrom": [
+        "Live API payload field license=http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ (_evidence/opps-2026-12-12/fts_ocds.json)",
+        "https://www.find-tender.service.gov.uk/Home/TermsAndConditions",
+        "https://www.find-tender.service.gov.uk/apidocumentation/1.0/GET-ocdsReleasePackages",
+        "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      ],
+      "verifiedAt": "2026-12-12T15:30:00+02:00"
     }
   }
 }

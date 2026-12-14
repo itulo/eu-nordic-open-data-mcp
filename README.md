@@ -1,17 +1,17 @@
 # EU & Nordic Official Open-Data MCP Servers & Apify Actors (`eu-nordic-open-data-mcp`)
 
-13 production-ready **Model Context Protocol (MCP) servers** (`@modelcontextprotocol/sdk` over stdio) and 13 public hosted **Apify Actors** on the [Apify Store](https://apify.com/itulo) (15 tools in total) built on official European Union, Finnish, Norwegian, French and UK government open-data APIs. The unified server (`npx -y eu-nordic-open-data-mcp`) exposes all 49 tools over stdio.
+14 production-ready **Model Context Protocol (MCP) servers** (`@modelcontextprotocol/sdk` over stdio) and 14 public hosted **Apify Actors** on the [Apify Store](https://apify.com/itulo) (16 tools in total) built on official European Union, Finnish, Norwegian, French and UK government open-data APIs. The unified server (`npx -y eu-nordic-open-data-mcp`) exposes all 52 tools over stdio.
 
 Every tool shares a single core library (`src/lib/*`) across its **stdio MCP server** (`src/mcp-server.js`) and **Apify Actor** (`src/main.js`), and enforces:
 1. **Strict GDPR Personal-Data Redaction by Design:** Organisation-level whitelists strip sole-trader (`toiminimi`) personal names & residential addresses in VIES VAT checks, `c/o` names & street addresses in PRH Trade Register records, natural-person contact points in TED procurement notices, and ship master names in Digitraffic port calls.
 2. **Mandatory Licence & Attribution Envelope:** Every output record and MCP tool response (including error responses) embeds the exact legal attribution, licence URL, and reuse notice verified in [`LICENCE_REGISTER.md`](./LICENCE_REGISTER.md) and [`licences.json`](./licences.json).
 3. **Zero Proprietary Exchange Price Data:** Power grid tools use 100% CC BY 4.0 Fingrid & FMI physical grid and meteorological datasets (zero Nord Pool or ENTSO-E day-ahead electricity exchange prices).
 
-> **Independent Open-Source Suite:** Not affiliated with or endorsed by the Publications Office of the EU, European Commission, ECB, ENISA, PRH, Fingrid, FMI, Fintraffic, GLEIF, Brønnøysundregistrene, DG TAXUD, Companies House or Insee. Uses no agency or EU logos.
+> **Independent Open-Source Suite:** Not affiliated with or endorsed by the Publications Office of the EU, European Commission, ECB, ENISA, PRH, Fingrid, FMI, Fintraffic, GLEIF, Brønnøysundregistrene, DG TAXUD, Companies House, Insee, the Cabinet Office or GOV.UK. Uses no agency or EU logos.
 
 ---
 
-## All 15 Tools at a Glance
+## All 16 Tools at a Glance
 
 | # | Tool Directory | Hosted Apify Actor | Official Upstream API | Keyless? | MCP Tools Exposed |
 |---|---|---|---|---|---|
@@ -30,12 +30,13 @@ Every tool shares a single core library (`src/lib/*`) across its **stdio MCP ser
 | **13** | [`tools/eu-safety-gate-alerts`](./tools/eu-safety-gate-alerts) | [`itulo/eu-safety-gate-alerts`](https://apify.com/itulo/eu-safety-gate-alerts) | EU Safety Gate weekly reports (dangerous non-food products, CC0) | Yes | `eu_safety_gate_alerts`, `eu_safety_gate_match`, `eu_safety_gate_reports`, `eu_safety_gate_licence_info` |
 | **14** | [`tools/uk-companies-house-kyb`](./tools/uk-companies-house-kyb) | [`itulo/uk-companies-house-kyb`](https://apify.com/itulo/uk-companies-house-kyb) | UK Companies House Public Data API (your free key; company-level only, no officer/PSC names) + keyless GLEIF LEI & parent chain (CC0) | GLEIF modes keyless; Companies House needs a free key | — (Apify Actor only) |
 | **15** | [`tools/france-sirene-company-search`](./tools/france-sirene-company-search) | [`itulo/france-sirene-company-search`](https://apify.com/itulo/france-sirene-company-search) | Insee Sirene via API Recherche d'entreprises (`recherche-entreprises.api.gouv.fr`, Licence Ouverte 2.0); no sole traders; GDPR art. 21 marketing opt-outs excluded by default | Yes | — (Apify Actor only) |
+| **16** | [`tools/uk-procurement-tender-feed`](./tools/uk-procurement-tender-feed) | [`itulo/uk-procurement-tender-feed`](https://apify.com/itulo/uk-procurement-tender-feed) | UK Contracts Finder + Find a Tender Service OCDS APIs (Open Government Licence v3.0; organisation-level only, contact officers never returned) | Yes | `uk_procurement_search_notices`, `uk_procurement_new_notices_alert`, `uk_procurement_licence_info` |
 
 ---
 
 ## Quickstart 1: Zero-Install Hosted MCP in Claude Desktop & Cursor (`@apify/actors-mcp-server`)
 
-Add any combination of the 13 hosted actors (all 13 shown below) to your `claude_desktop_config.json` or `.cursor/mcp.json`:
+Add any combination of the 14 hosted actors (all 14 shown below) to your `claude_desktop_config.json` or `.cursor/mcp.json`:
 
 ```json
 {
@@ -46,7 +47,7 @@ Add any combination of the 13 hosted actors (all 13 shown below) to your `claude
         "-y",
         "@apify/actors-mcp-server",
         "--actors",
-        "itulo/ted-tender-feed,itulo/prh-company-events,itulo/eu-sanctions-screen,itulo/fingrid-grid-signals,itulo/fmi-fingrid-nowcast,itulo/fmi-weather-warnings-alerts,itulo/eu-vies-vat-validator,itulo/ecb-fx-rates-macro,itulo/digitraffic-port-calls-marine,itulo/enisa-euvd-vulnerabilities,itulo/eu-safety-gate-alerts,itulo/uk-companies-house-kyb,itulo/france-sirene-company-search"
+        "itulo/ted-tender-feed,itulo/prh-company-events,itulo/eu-sanctions-screen,itulo/fingrid-grid-signals,itulo/fmi-fingrid-nowcast,itulo/fmi-weather-warnings-alerts,itulo/eu-vies-vat-validator,itulo/ecb-fx-rates-macro,itulo/digitraffic-port-calls-marine,itulo/enisa-euvd-vulnerabilities,itulo/eu-safety-gate-alerts,itulo/uk-companies-house-kyb,itulo/france-sirene-company-search,itulo/uk-procurement-tender-feed"
       ],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"

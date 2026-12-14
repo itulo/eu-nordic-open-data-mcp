@@ -4,7 +4,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 
 const unifiedServer = new McpServer({
   name: 'eu-nordic-open-data-mcp',
-  version: '0.2.1',
+  version: '0.2.2',
 });
 
 const origRegisterTool = McpServer.prototype.registerTool;
@@ -36,6 +36,7 @@ const modules = [
   '../tools/gleif-lei-lookup/src/mcp-server.js',
   '../tools/eu-vat-rates/src/mcp-server.js',
   '../tools/eu-safety-gate-alerts/src/mcp-server.js',
+  '../tools/uk-procurement-tender-feed/src/mcp-server.js',
 ];
 
 for (const modPath of modules) {

@@ -1,0 +1,26 @@
+{
+  "name": "uk-procurement-tender-feed",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Open-Data Tool Factory: UK Contracts Finder + Find a Tender OCDS feed (Apify actor)",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.js",
+    "smoke": "node test/smoke.live.mjs",
+    "mcp": "node src/mcp-server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^3.25.0",
+    "apify": "^3.7.2"
+  },
+  "license": "UNLICENSED",
+  "bin": {
+    "uk-procurement-tender-feed-mcp": "src/mcp-server.js"
+  }
+}

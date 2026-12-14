@@ -1,0 +1,127 @@
+{
+ "license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+ "releases": [
+  {
+   "ocid": "ocds-h6vhtk-07cffb",
+   "id": "117000-2026",
+   "date": "2026-12-10T09:42:28Z",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "tender": {
+    "title": "Erith Refurbishment",
+    "status": "complete"
+   },
+   "parties": [
+    {
+     "id": "GB-FTS-1",
+     "name": "Construction Industry Training Board",
+     "contactPoint": {
+      "email": "jane.doe@citb.co.uk"
+     },
+     "roles": [
+      "buyer"
+     ]
+    },
+    {
+     "id": "GB-FTS-2",
+     "name": "WILLMOTT DIXON CONSTRUCTION LIMITED",
+     "roles": [
+      "supplier"
+     ]
+    }
+   ],
+   "buyer": {
+    "id": "GB-FTS-1",
+    "name": "Construction Industry Training Board"
+   },
+   "awards": [
+    {
+     "id": "1",
+     "suppliers": [
+      {
+       "id": "GB-FTS-2",
+       "name": "WILLMOTT DIXON CONSTRUCTION LIMITED"
+      }
+     ],
+     "items": [
+      {
+       "id": "1",
+       "additionalClassifications": [
+        {
+         "scheme": "CPV",
+         "id": "45214000"
+        }
+       ],
+       "deliveryAddresses": [
+        {
+         "region": "UKJ43"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "contracts": [
+    {
+     "id": "1",
+     "value": {
+      "amount": 1534489.03,
+      "currency": "GBP"
+     },
+     "documents": [
+      {
+       "url": "https://www.find-tender.service.gov.uk/Notice/117000-2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d001",
+   "id": "117361-2026",
+   "date": "2026-12-10T22:17:07Z",
+   "tag": [
+    "planning"
+   ],
+   "tender": {
+    "title": "Software licences framework 2027",
+    "description": "Market engagement. Email procurement@nhs.example.org.",
+    "status": "planned",
+    "classification": {
+     "scheme": "CPV",
+     "id": "48000000"
+    },
+    "items": [
+     {
+      "id": "1",
+      "deliveryAddresses": [
+       {
+        "region": "UKI"
+       }
+      ]
+     }
+    ]
+   },
+   "parties": [
+    {
+     "id": "GB-FTS-9",
+     "name": "NHS Example Trust",
+     "contactPoint": {
+      "name": "Sam Patel",
+      "telephone": "020 7946 0000"
+     },
+     "roles": [
+      "buyer"
+     ]
+    }
+   ],
+   "buyer": {
+    "id": "GB-FTS-9",
+    "name": "NHS Example Trust"
+   }
+  }
+ ],
+ "links": {}
+}

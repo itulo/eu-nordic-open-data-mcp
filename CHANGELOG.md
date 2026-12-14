@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.2] - 2026-12-14
+
+### Added
+- `uk-procurement-tender-feed`: UK public procurement notices (planning, tender, award) from Contracts Finder and the Find a Tender Service, merged and deduplicated, filtered by CPV prefix, keyword, value and date, with a stateful alert tool. New MCP tools `uk_procurement_search_notices`, `uk_procurement_new_notices_alert`, `uk_procurement_licence_info`. Open Government Licence v3.0 (Crown copyright); every response carries the OGL attribution statement; contact officers, addresses and sole-trader supplier names are never returned.
+- Licence register and `licences.json`: entries for Contracts Finder and Find a Tender.
+
 ## [0.2.1] - 2026-11-09
 
 ### Fixed
