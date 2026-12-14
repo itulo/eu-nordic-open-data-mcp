@@ -1,6 +1,6 @@
 // EU Safety Gate (RAPEX) dangerous non-food product alerts from the official weekly-report XML
 // (data.europa.eu distribution licensed CC0 1.0). No personal data: product-level fields only;
-// online-marketplace seller text is reduced to platform names and listing ids (ASIN etc.).
+// seller free text is reduced to channel names and reference numbers.
 import { XMLParser } from 'fast-xml-parser';
 import { attributionFor, createLimiter, sleep } from './common.js';
 
@@ -98,8 +98,8 @@ export function parseReport(xml, meta = {}) {
       notifyingCountry: txt(n.notifyingCountry),
       countryOfOrigin: txt(n.countryOfOrigin),
       userType: txt(n.type),
-      onlinePlatforms: online.platforms,
-      onlineListingIds: online.listingIds,
+      marketplaceChannels: online.platforms,
+      marketplaceReferences: online.listingIds,
       pictureUrls: (n.pictures?.picture || []).map(txt).filter(Boolean),
     };
   });
@@ -132,7 +132,7 @@ export function matchProducts(alerts, products) {
     const matches = new Map();
     const add = (a, type, score) => { const prev = matches.get(a.caseNumber); if (!prev || prev.score < score) matches.set(a.caseNumber, { matchType: type, score, alert: a }); };
     for (const g of [].concat(p.gtin || [])) for (const a of byGtin.get(normGtin(g)) || []) add(a, 'gtin', 1);
-    for (const id of [].concat(p.listingId || [])) for (const a of alerts) if (a.onlineListingIds.includes(String(id).trim())) add(a, 'listing_id', 0.95);
+    for (const id of [].concat(p.listingId || [])) for (const a of alerts) if (a.marketplaceReferences.includes(String(id).trim())) add(a, 'listing_id', 0.95);
     const brand = compact(p.brand);
     const model = compact(p.model);
     if (brand && brand.length >= 2) {

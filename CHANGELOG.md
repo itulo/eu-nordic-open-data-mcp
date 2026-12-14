@@ -6,6 +6,10 @@
 - `uk-procurement-tender-feed`: UK public procurement notices (planning, tender, award) from Contracts Finder and the Find a Tender Service, merged and deduplicated, filtered by CPV prefix, keyword, value and date, with a stateful alert tool. New MCP tools `uk_procurement_search_notices`, `uk_procurement_new_notices_alert`, `uk_procurement_licence_info`. Open Government Licence v3.0 (Crown copyright); every response carries the OGL attribution statement; contact officers, addresses and sole-trader supplier names are never returned.
 - Licence register and `licences.json`: entries for Contracts Finder and Find a Tender.
 
+### Changed
+- `eu-safety-gate-alerts`: output fields renamed `onlinePlatforms` to `marketplaceChannels` and `onlineListingIds` to `marketplaceReferences` (alerts mode). The match-mode input `listingId` is unchanged.
+- `ecb-fx-rates-macro`: the policy-rate request has a 60 s timeout and fails soft. If it times out or errors, `ecb_policy_rates_and_inflation` returns the HICP data with a `warning` field instead of failing.
+
 ## [0.2.1] - 2026-11-09
 
 ### Fixed

@@ -130,7 +130,7 @@ export function convertInvoicesWithEcbRates(invoices = [], fxRecords = []) {
   });
 }
 
-export function createEcbClient({ fetchImpl = globalThis.fetch, minIntervalMs = 300 } = {}) {
+export function createEcbClient({ fetchImpl = globalThis.fetch, minIntervalMs = 300, policyTimeoutMs = 60000, policyRetries = 2 } = {}) {
   const limiter = createLimiter(minIntervalMs);
 
   return {
@@ -171,13 +171,30 @@ export function createEcbClient({ fetchImpl = globalThis.fetch, minIntervalMs = 
         .sort((a, b) => b.period.localeCompare(a.period) || String(a.currency).localeCompare(String(b.currency)));
     },
 
-    async fetchPolicyRates({ lastNObservations = 5 } = {}) {
+    /**
+     * Policy rates (FM dataflow). The ECB answers this endpoint slowly now and then, so it gets a 60 s timeout.
+     * soft = true: on a timeout or error log a warning via onWarning, return no rows and let the caller carry on.
+     */
+    async fetchPolicyRates({ lastNObservations = 5, soft = false, onWarning } = {}) {
+      try {
+        return await this._fetchPolicyRatesStrict({ lastNObservations });
+      } catch (err) {
+        if (!soft) throw err;
+        const warning = 'Policy rates (ECB FM dataflow) unavailable, returned no policy rows: ' + String((err && err.message) || err).slice(0, 300);
+        if (typeof onWarning === 'function') onWarning(warning);
+        return [];
+      }
+    },
+
+    async _fetchPolicyRatesStrict({ lastNObservations = 5 } = {}) {
       const key = 'B.U2.EUR.4F.KR.DFR+MRR_FR+MLFR.LEV';
       const url = `${ECB_API_BASE}/FM/${key}?lastNObservations=${encodeURIComponent(String(lastNObservations))}&format=jsondata`;
       const sdmx = await fetchJson(url, {
         fetchImpl,
         limiter,
         userAgent: 'open-data-tool-factory/0.1 (+ecb-fx-rates-macro)',
+        timeoutMs: policyTimeoutMs,
+        retries: policyRetries,
       });
       const attr = ecbAttribution();
       const parsed = parseSdmxJson(sdmx);

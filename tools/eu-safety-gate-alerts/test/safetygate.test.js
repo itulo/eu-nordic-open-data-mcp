@@ -38,11 +38,11 @@ test('barcode splitting handles concatenated EANs', () => {
 
 test('GTIN, ASIN and brand+model matching', () => {
   const withGtin = alerts.find((a) => a.barcodes.length);
-  const withAsin = alerts.find((a) => a.onlineListingIds.some((x) => /^B0/.test(x)));
+  const withAsin = alerts.find((a) => a.marketplaceReferences.some((x) => /^B0/.test(x)));
   const withBrandModel = alerts.find((a) => a.brand && a.model && a.model.length >= 4);
   const res = matchProducts(alerts, [
     { sku: 'g', gtin: '0' + withGtin.barcodes[0] },
-    { sku: 'a', listingId: withAsin.onlineListingIds.find((x) => /^B0/.test(x)) },
+    { sku: 'a', listingId: withAsin.marketplaceReferences.find((x) => /^B0/.test(x)) },
     { sku: 'b', brand: withBrandModel.brand.toUpperCase(), model: withBrandModel.model.replace(/-/g, ' ') },
     { sku: 'none', gtin: '1234567890123', brand: 'NoSuchBrandXYZ' },
   ]);
@@ -59,8 +59,8 @@ test('filters', () => {
   assert.ok(cn.length > 0);
 });
 
-test('no personal data: marketplace seller free text not output', () => {
-  for (const a of alerts) assert.equal(a.onlineTrader, undefined);
+test('no personal data: marketplace seller free text not output, neutral field names', () => {
+  for (const a of alerts) { assert.equal(a.onlineTrader, undefined); assert.equal(a.onlinePlatforms, undefined); assert.equal(a.onlineListingIds, undefined); assert.ok(Array.isArray(a.marketplaceChannels) && Array.isArray(a.marketplaceReferences)); }
 });
 
 test('client: list + report fetch, cached across calls', async () => {

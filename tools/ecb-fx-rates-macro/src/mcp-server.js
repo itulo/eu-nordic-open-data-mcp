@@ -46,9 +46,10 @@ server.tool(
   },
   async ({ inflationAreas, lastNObservations }) => {
     try {
-      const policyRates = await client.fetchPolicyRates({ lastNObservations });
+      const warnings = [];
+      const policyRates = await client.fetchPolicyRates({ lastNObservations, soft: true, onWarning: (w) => warnings.push(w) });
       const hicpInflation = await client.fetchHicpInflation({ areas: inflationAreas, lastNObservations });
-      return jsonResult('ecb', { policyRates, hicpInflation }, ecbAttribution());
+      return jsonResult('ecb', { policyRates, hicpInflation, ...(warnings.length ? { warning: warnings.join(' | ') } : {}) }, ecbAttribution());
     } catch (err) {
       return errorResult('ecb', err);
     }

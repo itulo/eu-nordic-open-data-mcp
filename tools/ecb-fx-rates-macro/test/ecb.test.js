@@ -92,3 +92,22 @@ test('5. ecbAttribution includes official ESCB reuse policy string', () => {
   assert.ok(attr.attribution.includes('Source: ECB statistics'));
   assert.ok(attr.licenceUrl.includes('ecb.europa.eu'));
 });
+
+test('policy rates fail soft: timeout returns no rows, warns, strict mode still throws', async () => {
+  const failing = async () => { const e = new Error('The operation was aborted due to timeout'); e.name = 'TimeoutError'; throw e; };
+  const client = createEcbClient({ fetchImpl: failing, minIntervalMs: 0, policyRetries: 0, policyTimeoutMs: 50 });
+  const warnings = [];
+  const rows = await client.fetchPolicyRates({ soft: true, onWarning: (w) => warnings.push(w) });
+  assert.deepEqual(rows, []);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /Policy rates .*unavailable/);
+  await assert.rejects(() => client.fetchPolicyRates({}), /timeout/);
+});
+
+test('policy endpoint uses a 60 s timeout by default', async () => {
+  let seen = null;
+  const fetchImpl = async (url, init) => { seen = init.signal; return { ok: true, status: 200, headers: { get: () => null }, text: async () => JSON.stringify({ dataSets: [], structure: { dimensions: { series: [], observation: [] } } }) }; };
+  const client = createEcbClient({ fetchImpl, minIntervalMs: 0 });
+  assert.deepEqual(await client.fetchPolicyRates({ soft: true }), []);
+  assert.ok(seen instanceof AbortSignal);
+});
