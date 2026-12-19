@@ -1,5 +1,7 @@
 # EU & Nordic Official Open-Data MCP Servers & Apify Actors (`eu-nordic-open-data-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-itulo-eu-nordic-open-data-mcp-ac154c11/badge.svg)](https://www.tensorblock.co/mcp/servers/github-itulo-eu-nordic-open-data-mcp-ac154c11)
+
 14 production-ready **Model Context Protocol (MCP) servers** (`@modelcontextprotocol/sdk` over stdio) and 14 public hosted **Apify Actors** on the [Apify Store](https://apify.com/itulo) (16 tools in total) built on official European Union, Finnish, Norwegian, French and UK government open-data APIs. The unified server (`npx -y eu-nordic-open-data-mcp`) exposes all 52 tools over stdio.
 
 Every tool shares a single core library (`src/lib/*`) across its **stdio MCP server** (`src/mcp-server.js`) and **Apify Actor** (`src/main.js`), and enforces:
